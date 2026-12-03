@@ -69,6 +69,15 @@ test_test_bootstrap_runs_in_check_harness() {
   [[ -n $(declare -F test_agent_selection_keeps_only_selected_agents) ]] || fail 'bootstrap tests live in this file'
 }
 
+test_test_bootstrap_is_template_only() {
+  # AC-1-30
+  local d; d=$(copy_repo)
+  assert_status 0 bs "$d" 'name=demo agents=claude' --local
+  assert_no_file "$d/.harness/tests/bootstrap"
+  assert_status 0 env -u HARNESS_NESTED -C "$d" make -s test-bootstrap
+  assert_eq "$OUT" '' 'test-bootstrap output in a project'
+}
+
 # json_get FILE EXPR: print a Python expression over the JSON in FILE (as `d`), or MISSING.
 json_get() { python3 -c 'import json,sys
 try: d=json.load(open(sys.argv[1]))

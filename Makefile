@@ -21,9 +21,9 @@ check-harness: tools
 test-harness:
 	@if [[ -z "$${HARNESS_NESTED:-}" ]]; then .harness/tests/run.sh; fi
 
-## test-bootstrap: scripts/bootstrap on temp copies of this repo (skipped inside a nested run)
+## test-bootstrap: scripts/bootstrap on temp copies of this repo (template only; skipped inside a nested run)
 test-bootstrap:
-	@if [[ -z "$${HARNESS_NESTED:-}" ]]; then TEST_FILES='bootstrap/test_*.sh' .harness/tests/run.sh; fi
+	@if [[ -z "$${HARNESS_NESTED:-}" && -d .harness/tests/bootstrap ]]; then TEST_FILES='bootstrap/test_*.sh' .harness/tests/run.sh; fi
 
 ## tools: install the pinned binaries from .harness/tools.lock into .harness/bin
 tools:

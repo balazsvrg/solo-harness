@@ -56,8 +56,8 @@ job_block() {
 
 # has_agent NAME: true if the repo under test still has the config of agent NAME
 # (claude, codex, copilot, antigravity). Bootstrap deletes the configs of unused
-# agents, so tests of one agent's files return early without them. The bootstrap
-# tests prove that the template itself has all four.
+# agents, so tests of one agent's files return early without them. In the
+# template, the bootstrap tests prove that the template has all four.
 has_agent() {
   case $1 in
     claude) [[ -e $HARNESS_ROOT/.claude/settings.json ]] ;;
