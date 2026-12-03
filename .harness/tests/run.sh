@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Plain-bash test runner. Runs every test_* function in .harness/tests/test_*.sh.
 # Usage: run.sh [NAME_FILTER]. Prints only failures and a summary.
-# TEST_FILES selects other files, as an extglob relative to this folder (make
-# test-bootstrap uses bootstrap/test_*.sh).
+# TEST_FILES selects other files, as an extglob relative to this folder (in the
+# template, make test-bootstrap uses bootstrap/test_*.sh).
 set -uo pipefail
 shopt -s extglob
 

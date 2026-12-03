@@ -3,3 +3,4 @@
 specs/changes/archive/*-bootstrap-template/
 .template-only
 .harness/tests/test_readme.sh
+.harness/tests/bootstrap/
